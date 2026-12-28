@@ -27,7 +27,7 @@ const phoneWorkCss = `
 `;
 
 function Hero() {
-  return <section className="hero page-section"><video className="hero-video" src={media.heroVideo} muted loop autoPlay playsInline preload="metadata" /><div className="hero-overlay" /><div className="hero-content"><div className="section-kicker">VIDEO EDITOR — CONTENT CREATOR — NEW DELHI</div><h1 className="hero-title"><span>VEDANSH</span></h1><p className="hero-quote">A video editor. It is not just my job, it is my passion. I have been editing videos for 2 years, and I absolutely love shooting them too.</p></div><div className="hero-meta"><span>2025</span><span>NEW DELHI, IN</span><span>10 FILMS</span></div><div className="section-index">00 —— INTRO</div><ScrollEdge /></section>;
+  return <section className="hero page-section"><video className="hero-video" src={media.heroVideo} muted loop autoPlay playsInline preload="metadata" /><div className="hero-overlay" /><div className="hero-content"><div className="section-kicker">VIDEO EDITOR — CONTENT CREATOR — NEW DELHI</div><h1 className="hero-title"><span>VEDANSH</span></h1><p className="hero-quote">A video editor. It is not just my job, it is my passion. I have been editing videos for 2 years, and I absolutely love shooting them too.</p></div><div className="hero-meta"><span>2025</span><span>NEW DELHI, IN</span><span>10 FILMS</span></div><div className="section-index"></div><ScrollEdge /></section>;
 }
 
 function GalleryCard({ project }: { project: Project }) {
@@ -120,7 +120,7 @@ function WorkGallery() {
   }, [isPinned]);
 
   const nearest = useMemo(() => featuredProjects[active], [active]);
-  return <section className={`work-gallery ${isPinned ? '' : 'work-gallery--swipe'}`} id="work" ref={sectionRef} style={isPinned ? { height: sectionHeight } : undefined}><div className="work-sticky"><div className="work-header"><div className="section-kicker">01 / WORK</div><div className="work-current">{nearest.title}</div></div><div className="work-track" ref={trackRef}>{featuredProjects.map((project) => <GalleryCard key={project.id} project={project} />)}<Link className="view-all-card" to="/project" state={{ backgroundLocation: location }}>VIEW ALL<br />10 FILMS <i>→</i></Link></div><div className="work-footer"><span>{String(active + 1).padStart(2, '0')} / {String(featuredProjects.length).padStart(2, '0')}</span><span className="work-progress"><i style={{ width: `${((active + 1) / featuredProjects.length) * 100}%` }} /></span></div><div className="section-index"></div><ScrollEdge /></div></section>;
+  return <section className={`work-gallery ${isPinned ? '' : 'work-gallery--swipe'}`} id="work" ref={sectionRef} style={isPinned ? { height: sectionHeight } : undefined}><div className="work-sticky"><div className="work-header"><div className="section-kicker">01 / WORK</div><div className="work-current">{nearest.title}</div></div><div className="work-track" ref={trackRef}>{featuredProjects.map((project) => <GalleryCard key={project.id} project={project} />)}<Link className="view-all-card" to="/project" state={{ backgroundLocation: location }}>VIEW ALL<br />10 FILMS <i>→</i></Link></div><div className="work-footer"><span>{String(active + 1).padStart(2, '0')} / {String(featuredProjects.length).padStart(2, '0')}</span><span className="work-progress"><i style={{ width: `${((active + 1) / featuredProjects.length) * 100}%` }} /></span></div><div className="section-index">01 —— WORK</div><ScrollEdge /></div></section>;
 }
 
 export function HomePage() {
