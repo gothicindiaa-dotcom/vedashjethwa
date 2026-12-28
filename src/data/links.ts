@@ -3,11 +3,11 @@
 
 // --- General videos ---
 // heroVideo: background video of the home hero screen (first screen).
-export const heroVideo = '';
+export const heroVideo = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1798476399/643081aab39dc7304f659d03f8d42d71.mp4';
 // introVideo: "OVERALL VIDEO / INTRODUCTION VIDEO" player on the Project page and the "HELLO." section at the bottom of the home page.
 export const introVideo = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797510588/vedansh_reel_sky_v5.mp4';
 // closingVideo: ambient background of the "HELLO." closing section on the home page.
-export const closingVideo = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1798476399/643081aab39dc7304f659d03f8d42d71.mp4';
+export const closingVideo = '';
 // contactPhoto: round photo on the Contact page.
 export const contactPhoto = '';
 
