@@ -3,14 +3,13 @@
 
 // --- General videos ---
 // heroVideo: background video of the home hero screen (first screen).
-export const heroVideo = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1798476399/643081aab39dc7304f659d03f8d42d71.mp4';
 export const heroVideo = '';
 // introVideo: "OVERALL VIDEO / INTRODUCTION VIDEO" player on the Project page and the "HELLO." section at the bottom of the home page.
 export const introVideo = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797510588/vedansh_reel_sky_v5.mp4';
 // closingVideo: ambient background of the "HELLO." closing section on the home page.
-export const closingVideo = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797510588/vedansh_reel_sky_v5.mp4';
+export const closingVideo = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 // contactPhoto: round photo on the Contact page.
-export const contactPhoto = 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797511212/2.2_Years_of_Creative_Milestones.png';
+export const contactPhoto = '';
 
 // --- Projects (video = the reel/film, thumbnail = poster image shown in the grid) ---
 // Project 01 — Real Estate AI Video
