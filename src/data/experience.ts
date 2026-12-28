@@ -26,7 +26,7 @@ export const tools: ExperienceTool[] = [
 ];
 
 export const experienceJobs: ExperienceJob[] = [
-  { id: 1, initials: 'BN', dates: 'JUN 2026 — DEC 2026', duration: '6 MONTHS', tag: '', role: 'Video Editor', company: 'BN Samachar', description: '' },
+  { id: 1, initials: 'BN', dates: 'JUN 2026 — DEC 2026', duration: '6 MONTHS', tag: 'last', role: 'Video Editor', company: 'BN Samachar', description: 'Edit news for daily' },
   { id: 2, initials: 'V', dates: 'NOV 2025 — MAY 2026', duration: '6 MONTHS', role: 'Video Editor + Content Creator', company: 'Venzo', description: 'Reels and shoot content, from idea to final edit.' },
   { id: 3, initials: 'AS', dates: 'AUG 2025 — DEC 2025', duration: '5 MONTHS', role: 'Video Editor + Videographer', company: 'Ananta Shri', description: 'Reels and shoot content with doctors.' },
   { id: 4, initials: 'FR', dates: 'JUN 2025 — SEP 2025', duration: '4 MONTHS', tag: 'FREELANCE', role: 'Video Editor', company: 'Freelance', description: 'Trendy Instagram reels as per client needs and current trends.' },
