@@ -9,7 +9,7 @@ export const introVideo = 'https://res.cloudinary.com/lpjkcycy/video/upload/v179
 // closingVideo: ambient background of the "HELLO." closing section on the home page.
 export const closingVideo = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797510588/vedansh_reel_sky_v5.mp4';
 // contactPhoto: round photo on the Contact page.
-export const contactPhoto = '';
+export const contactPhoto = 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797511212/2.2_Years_of_Creative_Milestones.png';
 
 // --- Projects (video = the reel/film, thumbnail = poster image shown in the grid) ---
 // Project 01 — Real Estate AI Video
