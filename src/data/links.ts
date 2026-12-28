@@ -25,7 +25,7 @@ export const project03Thumbnail = 'https://res.cloudinary.com/lpjkcycy/image/upl
 export const project04Video = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320904/Untitled_design.mp4';
 export const project04Thumbnail = 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403792/IMG_9997.jpg';
 // Project 05 — Vidhan Sabha 
-export const project05Video = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320914/Untitled_design_3.mp4';
+export const project05Video = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797355670/IMG_9977.mov';
 export const project05Thumbnail = 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403790/IMG_9983.jpg';
 // Project 06 — Information 
 export const project06Video = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797343914/IMG_9972.mov';
@@ -40,7 +40,7 @@ export const project08Thumbnail = 'https://res.cloudinary.com/lpjkcycy/image/upl
 export const project09Video = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797356142/IMG_9508.mp4';
 export const project09Thumbnail = 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403790/IMG_9990.jpg';
 // Project 10 — Podcast Intro 
-export const project10Video = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797355670/IMG_9977.mov';
+export const project10Video = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797320914/Untitled_design_3.mp4';
 export const project10Thumbnail = 'https://res.cloudinary.com/lpjkcycy/image/upload/v1797403790/IMG_9993.jpg';
 
 // --- Logos ---
