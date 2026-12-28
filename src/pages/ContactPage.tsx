@@ -5,7 +5,7 @@ import { media } from '@/data/media';
 import { contactLinks } from '@/data/contact';
 import { ScrollEdge } from '@/components/SiteHeader';
 
-const contactPhoto = 'https://res.cloudinary.com/lpjkcycy/image/upload/v1798462746/IMG_9782.jpg';
+const contactPhoto = 'https://res.cloudinary.com/lpjkcycy/image/upload/v1798436617/IMG_1399_1jpeg.jpg';
 
 function SocialIcon({ label }: { label: string }) {
   if (label === 'INSTAGRAM') return <FaInstagram size={26} />;

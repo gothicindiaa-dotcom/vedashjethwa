@@ -7,17 +7,34 @@ import { OpeningVideo } from '@/components/OpeningVideo';
 import { ScrollEdge } from '@/components/SiteHeader';
 
 const coarse = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+const phone = typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches;
 const isImage = isImageUrl;
 
+const phoneWorkCss = `
+@media (max-width: 639px) {
+  html, body, #root, main { overflow-x: clip !important; overflow-y: visible !important; }
+  #work .work-sticky { position: sticky !important; top: 0 !important; height: 100svh !important; min-height: 0 !important; overflow: hidden !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }
+  #work .work-header { position: static !important; padding: 0 20px !important; margin: 0 0 16px !important; }
+  #work .work-track { position: relative !important; display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: flex-start !important; justify-content: flex-start !important; gap: 24px !important; width: max-content !important; max-width: none !important; height: auto !important; margin: 0 !important; padding: 0 24px !important; overflow: visible !important; }
+  #work .video-card { position: relative !important; inset: auto !important; flex: 0 0 auto !important; width: min(62vw, 32svh) !important; min-width: 0 !important; height: auto !important; margin: 0 !important; padding: 0 !important; transform: none !important; opacity: 1 !important; visibility: visible !important; }
+  #work .video-card-number { position: static !important; }
+  #work .video-card-frame { position: relative !important; width: 100% !important; height: auto !important; aspect-ratio: 9 / 16 !important; overflow: hidden !important; }
+  #work .video-card-frame video, #work .video-card-poster { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+  #work .view-all-card { flex: 0 0 auto !important; width: 60vw !important; margin: 0 !important; align-self: center !important; }
+  #work .work-footer { position: static !important; padding: 0 20px !important; margin: 20px 0 0 !important; }
+  #work .section-index { display: none !important; }
+}
+`;
+
 function Hero() {
-  return <section className="hero page-section"><video className="hero-video" src={media.heroVideo} muted loop autoPlay playsInline preload="metadata" /><div className="hero-overlay" /><div className="hero-content"><div className="section-kicker">VIDEO EDITOR — CONTENT CREATOR — NEW DELHI</div><h1 className="hero-title"><span>VEDANSH</span></h1><p className="hero-quote">A video editor. It is not just my job, it is my passion. I have been editing videos for 2 years, and I absolutely love shooting them</p></div><div className="hero-meta"><span>2025</span><span>NEW DELHI, IN</span><span>10 FILMS</span></div><div className="section-index">00 —— INTRO</div><ScrollEdge /></section>;
+  return <section className="hero page-section"><video className="hero-video" src={media.heroVideo} muted loop autoPlay playsInline preload="metadata" /><div className="hero-overlay" /><div className="hero-content"><div className="section-kicker">VIDEO EDITOR — CONTENT CREATOR — NEW DELHI</div><h1 className="hero-title"><span>VEDANSH</span></h1><p className="hero-quote">I create trendy reels, video shoots and visually appealing content that grow audiences on Instagram and YouTube.</p></div><div className="hero-meta"><span>2025</span><span>NEW DELHI, IN</span><span>10 FILMS</span></div><div className="section-index">00 —— INTRO</div><ScrollEdge /></section>;
 }
 
 function GalleryCard({ project }: { project: Project }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const location = useLocation();
-  const hasPoster = isImageUrl(project.thumbnail);
+  const hasPoster = isImage(project.thumbnail);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -39,9 +56,8 @@ function WorkGallery() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [sectionHeight, setSectionHeight] = useState('180svh');
-  const drag = useRef({ x: 0, y: 0, moved: false, active: false });
   const location = useLocation();
-  const isPinned = !coarse;
+  const isPinned = !coarse || phone;
 
   useEffect(() => {
     if (!isPinned) return undefined;
@@ -50,51 +66,35 @@ function WorkGallery() {
       setSectionHeight(`${Math.max(window.innerHeight, window.innerHeight + trackWidth - window.innerWidth)}px`);
     };
     update();
+    const observer = new ResizeObserver(update);
+    if (trackRef.current) observer.observe(trackRef.current);
     window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
+    return () => { observer.disconnect(); window.removeEventListener('resize', update); };
   }, [isPinned]);
 
   useEffect(() => {
     if (!isPinned) return undefined;
     let raf = 0;
     let x = 0;
+    let last = 0;
     const render = () => {
       const section = sectionRef.current;
       const track = trackRef.current;
       if (section && track) {
         const distance = Math.max(1, section.offsetHeight - window.innerHeight);
         const p = Math.min(1, Math.max(0, (window.scrollY - section.offsetTop) / distance));
-        const maxX = Math.max(0, track.scrollWidth - window.innerWidth + 48);
+        const maxX = Math.max(0, track.scrollWidth - window.innerWidth + (phone ? 0 : 48));
         const target = -p * maxX;
-        x += (target - x) * 0.085;
+        x += (target - x) * (coarse ? 0.25 : 0.085);
         track.style.transform = `translate3d(${x}px, 0, 0)`;
+        const index = Math.round(p * (featuredProjects.length - 1));
+        if (index !== last) { last = index; setActive(index); }
       }
       raf = requestAnimationFrame(render);
     };
     raf = requestAnimationFrame(render);
     return () => cancelAnimationFrame(raf);
   }, [isPinned]);
-
-  const scrollToCard = (direction: number) => {
-    if (isPinned) {
-      const section = sectionRef.current;
-      if (!section) return;
-      const next = Math.min(featuredProjects.length - 1, Math.max(0, active + direction));
-      const distance = section.offsetHeight - window.innerHeight;
-      window.scrollTo({ top: section.offsetTop + (distance * next) / (featuredProjects.length - 1), behavior: 'smooth' });
-      return;
-    }
-    const track = trackRef.current;
-    const card = track?.querySelectorAll<HTMLElement>('.video-card')[Math.min(featuredProjects.length - 1, Math.max(0, active + direction))];
-    card?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-  };
-
-  useEffect(() => {
-    if (isPinned) return undefined;
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'ArrowRight') scrollToCard(1); if (event.key === 'ArrowLeft') scrollToCard(-1); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  });
 
   useEffect(() => {
     if (isPinned) return undefined;
@@ -112,7 +112,7 @@ function WorkGallery() {
           const distance = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
           if (distance < bestDistance) { bestDistance = distance; best = index; }
         });
-        setActive((current) => current === best ? current : best);
+        setActive(best);
       });
     };
     track.addEventListener('scroll', onScroll, { passive: true });
@@ -124,5 +124,5 @@ function WorkGallery() {
 }
 
 export function HomePage() {
-  return <main><Hero /><WorkGallery /><ExperienceBlock /><OpeningVideo /></main>;
+  return <main><style>{phoneWorkCss}</style><Hero /><WorkGallery /><ExperienceBlock /><OpeningVideo /></main>;
 }
