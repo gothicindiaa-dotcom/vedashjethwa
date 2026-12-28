@@ -7,7 +7,7 @@ export const heroVideo = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1798
 // introVideo: "OVERALL VIDEO / INTRODUCTION VIDEO" player on the Project page and the "HELLO." section at the bottom of the home page.
 export const introVideo = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797510588/vedansh_reel_sky_v5.mp4';
 // closingVideo: ambient background of the "HELLO." closing section on the home page.
-export const closingVideo = '';
+export const closingVideo = 'https://res.cloudinary.com/lpjkcycy/video/upload/v1797510588/vedansh_reel_sky_v5.mp4';
 // contactPhoto: round photo on the Contact page.
 export const contactPhoto = '';
 
