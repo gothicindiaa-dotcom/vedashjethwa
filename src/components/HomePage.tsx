@@ -27,7 +27,7 @@ const phoneWorkCss = `
 `;
 
 function Hero() {
-  return <section className="hero page-section"><video className="hero-video" src={media.heroVideo} muted loop autoPlay playsInline preload="metadata" /><div className="hero-overlay" /><div className="hero-content"><div className="section-kicker">VIDEO EDITOR — CONTENT CREATOR — NEW DELHI</div><h1 className="hero-title"><span>VEDANSH</span></h1><p className="hero-quote">I create trendy reels, video shoots and visually appealing content that grow audiences on Instagram and YouTube.</p></div><div className="hero-meta"><span>2025</span><span>NEW DELHI, IN</span><span>10 FILMS</span></div><div className="section-index">00 —— INTRO</div><ScrollEdge /></section>;
+  return <section className="hero page-section"><video className="hero-video" src={media.heroVideo} muted loop autoPlay playsInline preload="metadata" /><div className="hero-overlay" /><div className="hero-content"><div className="section-kicker">VIDEO EDITOR — CONTENT CREATOR — NEW DELHI</div><h1 className="hero-title"><span>VEDANSH</span></h1><p className="hero-quote">A video editor. It is not just my job, it is my passion. I have been editing videos for 2 years, and I absolutely love shooting them too.</p></div><div className="hero-meta"><span>2025</span><span>NEW DELHI, IN</span><span>10 FILMS</span></div><div className="section-index">00 —— INTRO</div><ScrollEdge /></section>;
 }
 
 function GalleryCard({ project }: { project: Project }) {
